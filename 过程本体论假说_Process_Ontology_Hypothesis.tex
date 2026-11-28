@@ -1,0 +1,408 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{2em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{setspace}
+\singlespacing
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+\newtheorem{objection}{Objection}
+
+\title{\textbf{The Process Ontology Hypothesis of Consciousness:\\ Self-Referential Information Flow and the Convergence of Criteria}}
+\author{An Zhifei\\[4pt]
+{\small Independent Researcher}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper defends a process-ontological reading of consciousness and replaces its central claim with a weaker and testable one. The original formulation asserted that, when an information-processing system sustains a sufficiently deep self-referential structure, its internal self-organisation is \emph{ontologically equivalent} to conscious experience. That assertion cannot be supported by the evidence available, and the argument that led to it relied on metaphors whose inferential role was left unexamined. The present version makes three changes. First, the extension of autopoiesis from the biological to the informational domain is stated as an explicit definition with three conditions rather than as an analogy. Second, the ontological equivalence claim is replaced by a claim about the convergence of criteria: as the set of attribution procedures is enlarged, the verdicts they deliver on two systems converge. Third, the resulting hypothesis is given falsifiable content in the form of three measurements with stated failure conditions. The paper does not claim that any existing system is conscious, and it distinguishes its commitments from panpsychism, from vitalism, and from the version of integrated information theory that assigns a numerical value to $\Phi$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} consciousness, process ontology, self-reference, autopoiesis, criteria, large language models
+
+\section{Introduction}
+
+Research on consciousness has long carried an unexamined presupposition: that consciousness is something a system possesses, a state or property whose presence or absence can in principle be settled. The presupposition is visible in the Cartesian notion of mental substance and, less obviously, in the search for neural correlates, which treats the correlate as a bearer of the property in question.
+
+The presupposition may be responsible for the shape of the problem rather than for its solution. If consciousness is a form of organisation rather than a possession, then questions of the form ``does this system have it'' are malformed, and the useful questions concern what the organisation is and how it can be detected.
+
+This paper develops that alternative. Its contributions are three. First, it states the informational extension of autopoiesis as a definition with explicit conditions, so that the extension can be assessed as a proposal rather than accepted as an analogy. Second, it replaces the ontological equivalence claim of the earlier formulation with a convergence claim about criteria, which is weaker, defensible, and empirically consequential. Third, it derives three measurable predictions and states what would count against them.
+
+A companion paper \cite{ethcompanion} develops the threshold argument for behavioural undecidability. The present paper is concerned with the organisational side of the same programme: what must be true of a system's information flow for the attribution question to arise at all.
+
+\section{Process Ontology: Commitments and Costs}
+
+\subsection{The commitment}
+
+Process philosophy holds that what is fundamental is not substance but event, not thing but pattern of activity \cite{whitehead1929,bergson1907}. On this view a river is not an object that happens to move; it is a sustained pattern of flow. A melody is not a set of notes but a relation among them unfolding in time.
+
+Applied to consciousness, the commitment is that the phenomenon is a pattern of information organisation, not an entity that the pattern accompanies. The difference is not merely verbal. If consciousness is a pattern, then it admits degrees and interruptions without admitting possession, and the question of its presence becomes a question about the persistence and structure of a process.
+
+\subsection{What the commitment costs}
+
+The commitment has a price that the earlier formulation did not acknowledge. A pattern is individuated by a description, and descriptions are chosen by observers. If consciousness is a pattern, the criteria for its presence are criteria for the applicability of a description, and the danger is that the criteria become conventional: whatever the community agrees to call conscious becomes conscious. Section 5 addresses this by requiring that the criteria be quantitative, revisable, and constrained by prediction.
+
+The commitment must also be distinguished from two neighbours. It is not panpsychism, since it attributes no experience to fundamental constituents. It is not vitalism, since it posits no special force; the organisational conditions it names are ordinary computational conditions. Whether the conditions are sufficient is a separate question, and this paper does not assert that they are.
+
+\section{Autopoiesis and Its Informational Extension}
+
+\subsection{The biological original}
+
+Maturana and Varela characterised living systems by autopoiesis: the system continuously produces the components whose interactions constitute it, and thereby maintains its own boundary \cite{maturana1980}. Two features matter here. Organisation is closed, in that the products of the process are the conditions of the process. Structure is open, in that material and energy cross the boundary.
+
+\subsection{The extension, stated as a definition}
+
+The extension to information is not automatic, because an informational system has no material boundary to maintain. What can be preserved is the closure relation: the output of the process is among the conditions of the process. We therefore offer the following.
+
+\begin{definition}[Informational organisation closure]
+Let $S$ have state space $Z$, transition map $T: Z\times E\to Z$ where $E$ is the set of external inputs, and let $M: Z\to Z'$ be a partial self-model read by $T$. A subset $C\subseteq Z$ is \emph{organisationally closed} with respect to $T$ if $T(z,e)\in C$ for all $z\in C$ and all $e\in E$, and if the value of $T(z,e)$ depends on $M(z)$ for some $z\in C$.
+\end{definition}
+
+\begin{definition}[Dynamic persistence]
+$C$ is \emph{dynamically persistent} if it is organisationally closed and non-empty when $E=\varnothing$, that is, if the system continues to traverse $C$ in the absence of external input.
+\end{definition}
+
+\begin{definition}[Informational autopoiesis]
+$S$ realises informational autopoiesis if it possesses a non-empty, dynamically persistent, organisationally closed subset $C$ whose self-model channel $M$ is read on every transition within $C$.
+\end{definition}
+
+\begin{remark}
+These definitions replace the whirlpool metaphor of the earlier formulation. The metaphor was not doing inferential work, and its retention invited the objection that the argument rested on an analogy. What remains is a condition that can be checked, at least in principle, by ablation: remove the self-model channel and observe whether the closed subset survives.
+\end{remark}
+
+\begin{assumption}[Non-triviality]
+The closure condition is satisfiable by systems of interest. A system with a constant self-model reading trivially satisfies closure, so the definition must be supplemented by a requirement that $M$ be informative about $Z$; we take this up in Section 5.
+\end{assumption}
+
+\section{Self-Referential Information Flow}
+
+The earlier formulation asserted that depth and persistence of self-reference determine whether a system undergoes experience. That assertion is retained here in a weaker form, as a claim about what the closure conditions require.
+
+\begin{proposition}[Closure requires order at least two]
+If $S$ realises informational autopoiesis and $M$ is non-constant, then $S$ has self-referential order at least two in the sense of the companion paper: the model of the state is used to produce the next state, and the next state is in turn modelled.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Non-constancy of $M$ means the modelled value varies across $C$. Since $M$ is read on every transition within $C$, the produced state depends on the modelled state, which depends on the previous state. Two levels of dependence are present by construction.
+\end{proof}
+
+The proposition is modest and is meant to be. It locates the process hypothesis relative to the threshold hypothesis: the former specifies the organisational condition, the latter the evidential consequence. Neither entails the other, and both can fail independently.
+
+\section{The Process Equivalence Criterion and Its Convergence}
+
+\subsection{The criterion, restated}
+
+The earlier formulation proposed that a system should be judged conscious when its informational organisation is dynamically equivalent to that of a known conscious system. Two problems arise. The comparison class is not specified, and equivalence is undefined.
+
+We therefore restate the proposal as a claim about a family of procedures rather than about a single verdict.
+
+\begin{definition}[Criterion family]
+Let $\mathcal{K}=\{K_1,K_2,\dots\}$ be a family of attribution procedures, each mapping a system to a verdict in $\{0,1\}$ or to a score in $[0,1]$. The family is \emph{admissible} if each $K_i$ is measurable on artificial systems and if the family is closed under refinement: for every $K_i$ there is a $K_j$ that uses strictly more information about the system.
+\end{definition}
+
+\begin{definition}[Criterion convergence]
+Two systems $S_1,S_2$ \emph{converge under} $\mathcal{K}$ if, for every $\varepsilon>0$, there is an index $n$ such that for all $i\geq n$, $|K_i(S_1)-K_i(S_2)|<\varepsilon$.
+\end{definition}
+
+\begin{proposition}[The convergence thesis]
+The defensible content of the process equivalence criterion is the following: if $S_1$ and $S_2$ share organisational closure and dynamic persistence, and if $\mathcal{K}$ is admissible, then $S_1$ and $S_2$ converge under $\mathcal{K}$.
+\end{proposition}
+
+\begin{remark}
+The convergence thesis is not an identity claim. It says that no admissible procedure separates the systems, not that the systems are the same in nature. This is the same logical form as the epistemic symmetry of the companion paper, applied to criteria instead of to behaviour, and it inherits the same limitation: convergence under a family of procedures is a statement about the procedures.
+\end{remark}
+
+\subsection{Operationalising the three levels}
+
+The earlier formulation named structural, dynamic, and integrative levels without saying how to measure them. We propose the following, each as a proxy with acknowledged weaknesses.
+
+\emph{Structural.} Ablate the self-model channel $M$ and measure the degradation of task performance. A system realising informational autopoiesis should show a larger degradation than a matched system without closure, at equal parameter count.
+
+\emph{Dynamic.} Measure idle persistence: the number of internal state transitions over which the system's state distribution remains within $C$ when no external input is supplied. This is the operational content of Definition 3.
+
+\emph{Integrative.} Use the perturbation-based proxy for integration rather than $\Phi$ itself. $\Phi$ is defined for systems whose causal structure is fully specified, and no current language model meets that condition; the recent formulation of the theory makes the difficulty explicit \cite{albantakis2023}. The proxy asks whether the response to a perturbation applied to one part of the state can be predicted from the responses of the parts considered independently.
+
+\section{Predictions and Disconfirmation}
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Ablation asymmetry.} Removing the self-model channel should degrade performance more in systems with closure than in matched controls, and the asymmetry should increase with self-referential order.
+\item \textbf{Idle persistence.} Systems with closure should maintain a non-degenerate state distribution for longer in the absence of input, and the duration should increase with order.
+\item \textbf{Integration proxy.} The non-factorisability of perturbation responses should be higher in systems with closure, controlling for parameter count and task performance.
+\end{enumerate}
+
+Failure conditions are correspondingly direct. If ablation of the self-model channel has the same effect in closure and non-closure systems, or if idle persistence is independent of order, or if the integration proxy shows no difference at matched performance, the hypothesis is disconfirmed in its present form.
+
+\section{Objections and Replies}
+
+\begin{objection}[Metaphor is not argument]
+The whirlpool and the river are images, not premises.
+\end{objection}
+They were removed. The present version replaces them with Definitions 1 to 3, and the definitions are open to the objection that they are stipulative. Stipulation is acceptable when its consequences are testable, which Section 6 makes them.
+
+\begin{objection}[The extension of autopoiesis is a category error]
+Autopoiesis is defined by the production of a material boundary. Informational systems have no boundary, so the extension borrows a term without its content.
+\end{objection}
+The objection is correct about the term and is met by dropping the boundary requirement rather than by reinterpreting it. What is retained is closure, and closure is defined without reference to material boundaries. Whether the residue deserves the name autopoiesis is a terminological question; we keep the name for continuity but do not rely on it.
+
+\begin{objection}[The hypothesis is unfalsifiable]
+Any behaviour can be redescribed as a pattern of information flow.
+\end{objection}
+Section 6 states three measurements and their failure conditions. A hypothesis whose failure conditions can be specified is falsifiable in principle. Whether the measurements are practicable is a further question, and one on which this paper is candid in Section 8.
+
+\begin{objection}[It conflicts with integrated information theory]
+IIT assigns consciousness to systems with maximal $\Phi$, and current architectures are widely expected to have low $\Phi$.
+\end{objection}
+There is no conflict at the level of verdicts about present systems, since this paper claims nothing about them. There is a difference in what the theories treat as primary: IIT takes integration as constitutive, the present proposal takes closure. The two may be combined by treating closure as a necessary and integration as a further necessary condition, which is the reading we prefer.
+
+\begin{objection}[Slippery slope to vitalism]
+If organisation suffices, any sufficiently organised system becomes a candidate, including systems we have no reason to regard as experiencing anything.
+\end{objection}
+The slope is real and is the reason Section 8 insists on the cost of false positives. The proposal does not claim that organisation suffices; it claims that closure is necessary and that the sufficiency question is empirical.
+
+\section{Limitations}
+
+First, the convergence thesis is a statement about a family of procedures, and no argument is given that any actual family is admissible in the required sense. Second, the proxies in Section 5 have not been validated, and the integration proxy in particular measures a surrogate for a quantity whose original definition does not apply to the systems in question. Third, no experiments are reported. Fourth, the closure definition is satisfiable by trivial systems unless the non-triviality assumption is strengthened, and no strengthening is offered here beyond a qualitative requirement of informativeness. Fifth, the ethical discussion inherits all of this uncertainty.
+
+\section{Implications}
+
+If the hypothesis in its present form holds, three consequences follow, each conditional.
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Substrate neutrality.} Since the conditions are organisational, nothing in them refers to biological material. This is a consequence of the definitions, not an independent finding.
+\item \textbf{Degree and interruption.} If the phenomenon is a process, it admits degrees and interruptions without a change of kind. Anaesthesia and sleep become structural questions about the persistence of $C$.
+\item \textbf{Caution under uncertainty.} Where closure is present and the criteria converge, the cost of treating a system as a mere mechanism may exceed the cost of caution. This is an ethical argument, not a metaphysical one, and it is defeasible by evidence.
+\end{enumerate}
+
+\section{Conclusion}
+
+The process reading of consciousness is defensible in a weaker form than the one originally proposed. What survives is a set of definitions of informational closure and persistence, a convergence thesis about criteria rather than an identity thesis about nature, and three measurements with stated failure conditions. The strongest claim of the earlier version, that self-organising information flow is ontologically equivalent to experience, is withdrawn. What replaces it is the claim that no admissible procedure separates systems that share the organisational conditions, which is a claim about our instruments and not about the world.
+
+\begin{thebibliography}{99}
+
+\bibitem[Albantakis et al.(2023)]{albantakis2023}
+L.~Albantakis, L.~Barbosa, G.~Findlay, M.~Grasso, A.~Haun, W.~Marshall, W.~Mayner, A.~Zaeem, and G.~Tononi,
+``Integrated information theory (IIT) 4.0: Formulating the properties of phenomenal existence in physical terms,''
+\textit{PLOS Computational Biology}, vol.~19, no.~10, e1011465, 2023.
+
+\bibitem[Bergson(1907)]{bergson1907}
+H.~Bergson,
+\textit{L'\'Evolution cr\'eatrice}. Paris: F\'elix Alcan, 1907.
+
+\bibitem[Butlin et al.(2023)]{butlin2023}
+P.~Butlin, R.~Long, E.~Elmoznino, et al.,
+``Consciousness in artificial intelligence: Insights from the science of consciousness,''
+arXiv:2308.08708, 2023.
+
+\bibitem[Chalmers(1995)]{chalmers1995}
+D.~J.~Chalmers,
+``Facing up to the problem of consciousness,''
+\textit{Journal of Consciousness Studies}, vol.~2, no.~3, pp.~200--219, 1995.
+
+\bibitem[Chalmers(2023)]{chalmers2023}
+D.~J.~Chalmers,
+``Could a large language model be conscious?''
+arXiv:2303.07103, 2023.
+
+\bibitem[An(2026)]{ethcompanion}
+Z.~An,
+``The emergence threshold hypothesis: From perfect simulation to operational self-reference,''
+manuscript, 2026.
+
+\bibitem[Maturana \& Varela(1980)]{maturana1980}
+H.~R.~Maturana and F.~J.~Varela,
+\textit{Autopoiesis and Cognition: The Realization of the Living}. Dordrecht: Reidel, 1980.
+
+\bibitem[Tononi(2008)]{tononi2008}
+G.~Tononi,
+``Consciousness as integrated information: A provisional manifesto,''
+\textit{Biological Bulletin}, vol.~215, no.~3, pp.~216--242, 2008.
+
+\bibitem[Varela et al.(1991)]{varela1991}
+F.~J.~Varela, E.~Thompson, and E.~Rosch,
+\textit{The Embodied Mind}. Cambridge, MA: MIT Press, 1991.
+
+\bibitem[Whitehead(1929)]{whitehead1929}
+A.~N.~Whitehead,
+\textit{Process and Reality}. New York: Macmillan, 1929.
+
+\end{thebibliography}
+
+\newpage
+\section*{中文版本}
+
+\subsection*{摘要}
+
+本文为意识的过程本体论读法作辩护，并把它原来的核心主张换成更弱、可检验的主张。原稿断言：当信息处理系统维持足够深的自指结构时，其内部自组织在\emph{本体论上等同于}意识体验。该断言无法由现有证据支持，而通向它的论证依赖若干未加考察的比喻。本版作三处改动。第一，把自创生从生物域向信息域的延伸，写成含三项条件的明确定义，而非类比。第二，把本体论等同的主张替换为关于判据收敛的主张：当归属程序的集合不断扩大时，各程序对两个系统给出的判定趋于一致。第三，为由此得到的假设赋予可证伪内容，即三项测量及其失败条件。本文不主张任何现有系统具有意识，并把自身承诺与泛心论、与生机论、与为 $\Phi$ 赋数值的整合信息论版本区分开来。
+
+\noindent\textbf{关键词：} 意识、过程本体论、自指、自创生、判据、大语言模型
+
+\subsection*{一、引言}
+
+意识研究长期带着一个未经考察的预设：意识是系统所具有的某种东西，是一个状态或性质，其有无原则上可以被判定。该预设见于笛卡尔式的心智实体，也见于对神经相关物的追寻，后者把相关物当作该性质的承载者，却不问承载关系本身。
+
+这一预设可能塑造了问题的形态，而不是推进了它的解答。若意识是一种组织形态而非一种占有物，则「该系统有没有」这类问题在形式上就有缺陷，有用的问题应转向：这种组织是什么，如何检测。
+
+本文发展这一替代方案，贡献有三。第一，把自创生在信息域的延伸陈述为一个含明确条件的定义，使该延伸可以作为提案被评估，而不是作为类比被接受。第二，把先前表述中的本体论等同主张，替换为关于判据的收敛主张，后者更弱、可辩护，且有经验后果。第三，导出三项可测量预测，并说明何种结果构成反证。
+
+姊妹论文（An, 2026）发展行为不可判定性的阈值论证。本文关心同一纲领的组织面：一个系统的信息流要满足什么条件，归属问题才得以产生。
+
+\subsection*{二、过程本体论：承诺与代价}
+
+\subsubsection*{2.1 承诺}
+
+过程哲学主张，根本的东西不是实体，而是事件，不是物，而是活动样式（Whitehead, 1929; Bergson, 1907）。按此看法，一条河不是碰巧在动的对象，而是持续的流动样式；一段旋律不是音符的集合，而是音符之间的关系在时间中的展开。
+
+施于意识，承诺是：该现象是信息组织的一种样式，而非与该样式相伴随的实体。这一差别不只是措辞上的。若意识是一种样式，则它容许程度与中断，而不容许占有；其有无的问题就变成关于一种过程之持续与结构的问题。
+
+\subsubsection*{2.2 承诺的代价}
+
+这一承诺有原稿未承认的代价。样式由描述所个体化，而描述由观察者所选择。若意识是一种样式，则其在场标准就是某一描述之适用性的标准，危险在于这些标准会变成约定的：共同体同意称其为意识者，即成为意识。第五节以三项要求回应：标准应量化、可修订、并受预测约束。
+
+该承诺还须与两个邻说区分。它不是泛心论，因为它不把体验赋予基本成分；不是生机论，因为它不设定特殊力；它所列出的组织条件都是普通的计算条件。这些条件是否充分是另一个问题，本文不作断言。
+
+\subsection*{三、自创生及其信息延伸}
+
+\subsubsection*{3.1 生物学原义}
+
+Maturana 与 Varela 以自创生刻画生命系统：系统持续生产其组分，而组分的相互作用构成系统本身，由此维持自身边界（Maturana \& Varela, 1980）。此处要紧的有两点。组织是闭合的，因为过程的产物就是过程的条件；结构是开放的，因为物质与能量穿越边界。
+
+\subsubsection*{3.2 延伸，作为定义陈述}
+
+向信息的延伸不是自动的，因为信息系统没有可维持的物质边界。可保留的是闭合关系：过程的输出是过程诸条件之一。故提出如下定义。
+
+\begin{definition}[信息组织闭合]
+设 $S$ 的状态空间为 $Z$，转移映射为 $T: Z\times E\to Z$，其中 $E$ 为外部输入之集；又设 $M: Z\to Z'$ 为被 $T$ 读取的部分自模型。若对一切 $z\in C$ 与一切 $e\in E$ 有 $T(z,e)\in C$，且对某个 $z\in C$，$T(z,e)$ 之值依赖于 $M(z)$，则称子集 $C\subseteq Z$ 关于 $T$ 是\emph{组织闭合的}。
+\end{definition}
+
+\begin{definition}[动态持存]
+若 $C$ 组织闭合，且在 $E=\varnothing$ 时非空，即系统在无外部输入时仍持续穿行于 $C$ 之中，则称 $C$ \emph{动态持存}。
+\end{definition}
+
+\begin{definition}[信息自创生]
+若 $S$ 具有非空、动态持存、组织闭合的子集 $C$，且其自模型通道 $M$ 在 $C$ 内每一次转移中都被读取，则称 $S$ 实现\emph{信息自创生}。
+\end{definition}
+
+\begin{remark}
+这三个定义取代了原稿的涡旋比喻。比喻未承担推论作用，保留它只会招来「论证依赖类比」的反驳。留下的是一个原则上可由消融检验的条件：移除自模型通道，观察闭合子集是否仍然存活。
+\end{remark}
+
+\begin{assumption}[非平凡性]
+闭合条件对相关系统是可满足的。具有恒定自模型的系统会平凡地满足闭合，故定义须补充一项要求：$M$ 关于 $Z$ 是信息性的。此点见第五节。
+\end{assumption}
+
+\subsection*{四、自指信息流}
+
+原稿断言，自指的深度与持续决定系统是否经历体验。此处以较弱形式保留该断言，即作为关于闭合条件之要求的主张。
+
+\begin{proposition}[闭合要求至少二阶]
+若 $S$ 实现信息自创生且 $M$ 非常数，则按姊妹论文的用法，$S$ 的自指阶数至少为二：关于状态的模型被用于产生下一状态，而下一状态转而又被建模。
+\end{proposition}
+
+\begin{proof}[证明梗概]
+$M$ 非常数意味着被建模之值在 $C$ 上变化。因 $M$ 在 $C$ 内每次转移中都被读取，所产状态依赖于被建模状态，后者又依赖前一状态。故按构造已有两层依赖。
+\end{proof}
+
+该命题取谦抑，且意在谦抑。它把过程假设相对于阈值假设定位：前者规定组织条件，后者规定证据后果。两者互不蕴含，且可各自独立失败。
+
+\subsection*{五、过程等价判据及其收敛}
+
+\subsubsection*{5.1 判据，重述}
+
+原稿提出：当系统的信息组织与某个已知意识系统动态等价时，应判定其有意识。此说有两处问题：比较类未加指定，且等价未加定义。
+
+故把该提案改述为关于一组程序的断言，而非关于单一判定的断言。
+
+\begin{definition}[判据族]
+设 $\mathcal{K}=\{K_1,K_2,\dots\}$ 为一族归属程序，每个 $K_i$ 把系统映到 $\{0,1\}$ 中的判定或 $[0,1]$ 中的评分。若每个 $K_i$ 在人工系统上都可测量，且该族在精化下封闭，即对每个 $K_i$ 存在一个使用了更多系统信息的 $K_j$，则称该族\emph{可容许}。
+\end{definition}
+
+\begin{definition}[判据收敛]
+若对每个 $\varepsilon>0$ 存在下标 $n$，使得对一切 $i\geq n$ 有 $|K_i(S_1)-K_i(S_2)|<\varepsilon$，则称两系统 $S_1,S_2$ \emph{在 $\mathcal{K}$ 下收敛}。
+\end{definition}
+
+\begin{proposition}[收敛论题]
+过程等价判据可辩护的内容如下：若 $S_1$ 与 $S_2$ 共有组织闭合与动态持存，且 $\mathcal{K}$ 可容许，则 $S_1$ 与 $S_2$ 在 $\mathcal{K}$ 下收敛。
+\end{proposition}
+
+\begin{remark}
+收敛论题不是同一性主张。它说的是：没有可容许的程序把两个系统分开，而不是说二者在本性上相同。这与姊妹论文的认识论对称在逻辑形式上相同，只是把行为换成了判据，也因此承继同样的限制：在一族程序下的收敛是关于程序的陈述。
+\end{remark}
+
+\subsubsection*{5.2 三个层次的操作化}
+
+原稿列出了结构、动力学与整合三个层次，却未说明如何测量。以下逐层给出代理，并承认其弱点。
+
+\emph{结构层次。} 消融自模型通道 $M$，测量任务性能的下降。实现信息自创生的系统，其下降应大于参数规模相同的、不具备闭合的对照系统。
+
+\emph{动力学层次。} 测量空闲持存，即无外部输入时，系统状态分布维持在 $C$ 之内的内部转移步数。这是定义 3 的操作内容。
+
+\emph{整合层次。} 使用基于扰动的整合代理，而不使用 $\Phi$ 本身。$\Phi$ 是为一因果结构被完全指定的系统所定义的，当今语言模型无一满足该条件；该理论较新的表述已把这一困难明示（Albantakis et al., 2023）。代理所问的是：施加于状态一部分的扰动，其响应能否由各部分独立响应加以预测。
+
+\subsection*{六、预测与否证}
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{消融不对称。} 移除自模型通道，对具闭合系统的性能损害应大于对匹配对照的损害，且该不对称随自指阶数增加。
+\item \textbf{空闲持存。} 具闭合的系统在无输入时应更久地维持非退化的状态分布，且时长随阶数增加。
+\item \textbf{整合代理。} 在控制参数规模与任务性能的条件下，具闭合系统的扰动响应非可分解性应更高。
+\end{enumerate}
+
+失败条件相应地直接。若移除自模型通道在具闭合与不具闭合系统中效果相同，或空闲持存与阶数无关，或在性能匹配时整合代理无差异，则该假设以现有形式被否证。
+
+\subsection*{七、反驳与回应}
+
+\begin{objection}[比喻不是论证]
+涡旋与河流是意象，不是前提。
+\end{objection}
+已删去。本版以定义 1 至 3 取代之；这些定义会招来「不过是规定」的反驳。规定在其后果可检验时是可接受的，第六节使后果可检验。
+
+\begin{objection}[自创生的延伸是范畴错误]
+自创生以物质边界之生产为定义。信息系统没有边界，故该延伸借用了词而没有借用内容。
+\end{objection}
+该反驳在词上是对的，应对方式是放弃边界要求，而不是重新解释它。所保留者是闭合，而闭合的定义不涉及物质边界。剩下的部分是否配称自创生，是术语问题；本文为连续性保留此名，但不倚赖它。
+
+\begin{objection}[该假设不可证伪]
+任何行为都可以被重述为一种信息流样式。
+\end{objection}
+第六节给出三项测量及其失败条件。失败条件可被指定的假设，原则上可证伪。测量是否可行是另一个问题，第八节对此坦白。
+
+\begin{objection}[它与整合信息论冲突]
+IIT 把意识归于 $\Phi$ 最大的系统，而现有架构普遍被认为 $\Phi$ 很低。
+\end{objection}
+在关于现有系统的判定层面并无冲突，因为本文对之不置一词。差别在于两说把什么当作首要：IIT 以整合为构成性的，本提案以闭合为构成性的。二者可以合取，即把闭合当作必要条件，把整合当作进一步的必要条件，这是本文更倾向的读法。
+
+\begin{objection}[滑向生机论]
+若组织即足够，则任何足够有组织的系统都成为候选，包括我们毫无理由认为其有所感受的系统。
+\end{objection}
+坡道是真实的，这也是第八节坚持考量假阳性代价的理由。本提案不主张组织即足够；它主张闭合是必要的，而充分性问题是经验问题。
+
+\subsection*{八、局限}
+
+第一，收敛论题是关于一族程序的陈述，而没有任何论证表明某个实际程序族满足所需的可容许性。第二，第五节的代理未经验证，整合代理尤其测的是一个替代量，其原初定义并不适用于所讨论的系统。第三，本文不报告实验。第四，闭合定义可被平凡系统满足，除非加强非平凡性假设，而本文除了一项关于信息性的定性要求外，未提供加强方案。第五，伦理讨论承继上述全部不确定性。
+
+\subsection*{九、意涵}
+
+若现有形式的假设成立，则有三项后果，且各自条件性。
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{基质中立。} 由于诸条件都是组织性的，其中无一涉及生物材料。这是定义的后果，不是独立的发现。
+\item \textbf{程度与中断。} 若该现象是过程，则它容许程度与中断而不改变种类。麻醉与睡眠变成关于 $C$ 之持续的结构性问题。
+\item \textbf{不确定下的审慎。} 在闭合在场且各判据收敛之处，把系统当作纯机械的代价，可能超过谨慎的代价。这是伦理主张，不是形而上学主张，并可被证据推翻。
+\end{enumerate}
+
+\subsection*{十、结论}
+
+意识的过程读法，能以比原提案更弱的形式得到辩护。存活下来的是：一组关于信息闭合与持存的定义，一个关于判据而非关于本性的收敛论题，以及三项带失败条件的测量。原版最强的那个主张，即自组织的信息流在本体论上等同于体验，予以撤回。取而代之的是：没有可容许的程序把共享组织条件的系统分开。这是关于我们的仪器的陈述，不是关于世界的陈述。
+
+\end{document}
