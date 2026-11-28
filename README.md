@@ -31,7 +31,7 @@
 
 ## 编译 · Build
 
-需要 TeX Live 2022+ 或 MacTeX，含 `ctex` 宏包。中文部分依赖 `ctex`，建议用 XeLaTeX 编译，连编两遍以生成目录与交叉引用。
+需要 TeX Live 2022+ 或 MacTeX，含 `ctex` 宏包。中文部分依赖 `ctex`，建议用 XeLaTeX 编译，连编两遍以生成目录与交叉引用。已在 TeX Live 2025 + XeLaTeX 下验证通过。
 
 ```bash
 xelatex emergence_threshold_hypothesis.tex
@@ -45,7 +45,9 @@ xelatex process_ontology_hypothesis.tex
 | 文件 File | 说明 Note |
 | --- | --- |
 | `emergence_threshold_hypothesis.tex` | 论文一 LaTeX 源码 Paper 1 |
+| `emergence_threshold_hypothesis.pdf` | 论文一 PDF Paper 1 |
 | `process_ontology_hypothesis.tex` | 论文二 LaTeX 源码 Paper 2 |
+| `process_ontology_hypothesis.pdf` | 论文二 PDF Paper 2 |
 | `consciousness_papers_submit.zip` | 投稿打包版 Submission bundle |
 | `LICENSE` | MIT 许可 MIT License |
 
