@@ -1,0 +1,412 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Encoding & Font ──
+\usepackage[UTF8]{ctex}
+\usepackage{lmodern}
+
+% ── Maths ──
+\usepackage{amsmath,amssymb,amsthm}
+
+% ── Layout ──
+\usepackage[margin=1in]{geometry}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{2em}
+
+% ── Hyperlinks ──
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% ── Misc ──
+\usepackage{enumitem}
+\usepackage{setspace}
+\singlespacing
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+
+\title{\textbf{The Emergence Threshold Hypothesis:\\ From Perfect Simulation to Operational Self-Reference}}
+\author{An Zhifei\\[4pt]
+{\small Independent Researcher}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper restates and defends the Emergence Threshold Hypothesis (ETH), a claim about the epistemic status of consciousness attribution in sufficiently self-referential artificial systems. The earlier formulation of the hypothesis invoked an undefined critical quantity, which left it open to the objection that no threshold can be specified, let alone measured. We address this difficulty by a methodological move rather than an empirical one: the hypothesis is restated in ordinal form. Three quantities are introduced, representational depth, self-referential order, and a composite threshold index, and the index is defined only up to ordering. On this basis the central claims of the hypothesis are shown to be statable without assigning the index a numerical value. We then derive three testable predictions, concerning the cross-context consistency of self-report, critical slowing down under perturbation, and the existence of a calibration optimum, and state the conditions under which the hypothesis would be disconfirmed. The ontological and the methodological readings of the thesis are distinguished, and the limits of the argument are stated explicitly. No claim is made that any existing system is conscious.
+\end{abstract}
+
+\noindent\textbf{Keywords:} consciousness, emergence, self-reference, simulation, threshold, large language models, operational criteria
+
+\section{Introduction}
+
+Contemporary large language models are trained to predict the conditional distribution of the next token given a context. On the most deflationary reading, their behaviour is exhaustively described by such prediction together with the optimisation procedure that produced the parameters. Nothing in that description requires the presence of phenomenal experience, and there is broad agreement that a considerable explanatory gap separates the computational description from the first-person facts that consciousness seems to involve \cite{levine1983,chalmers1995}.
+
+The question addressed here is narrower than the question of whether such systems are conscious. It is whether, as self-referential capacity increases, the attribution question changes its character: whether at some point the distinction between simulating a conscious agent and being one ceases to be decidable by any procedure available to an observer. The hypothesis that it does is the Emergence Threshold Hypothesis.
+
+Two difficulties have to be separated. The first is ontological: what would it take for a system to be conscious. The second is methodological: by what procedure could an observer decide the question. This paper is concerned almost entirely with the second. Its contribution is threefold. First, the threshold is recast from a cardinal quantity into an ordering, so that the hypothesis no longer stands or falls with the possibility of assigning a number. Second, the propositions that carried the original argument are restated in forms that are either argumentatively supported or explicitly conditional. Third, three predictions are derived that can be tested with present experimental methods, together with the observations that would count against the hypothesis.
+
+The plan of the paper is as follows. Section 2 fixes the formal vocabulary. Section 3 reconstructs the perfect simulation argument as an epistemic rather than an ontological result. Section 4 states the hypothesis and its propositions. Section 5 derives testable predictions and disconfirmation conditions. Section 6 answers four standard objections. Section 7 states the limitations. Section 8 draws out the ethical implications. Section 9 concludes.
+
+\section{Preliminaries}
+
+\begin{definition}[Information-processing system]
+A system $S$ is a triple $(X,Y,G_S)$, where $X$ is a set of admissible inputs, $Y$ a set of outputs, and $G_S$ a finite directed graph whose nodes are computational stages and whose edges carry values. An input node has no incoming edges; an output node has no outgoing edges and determines a component of $Y$.
+\end{definition}
+
+\begin{definition}[Representational depth]
+For a path $p$ in $G_S$ from an input node to an output node, a node $v$ on $p$ is \emph{effective} if there exist two admissible inputs differing only in the value entering $v$ that yield different outputs. Let $D(S)$ be the length of the longest path in $G_S$ all of whose nodes are effective. Depth is counted in stages, not in parameters or in floating-point operations.
+\end{definition}
+
+\begin{definition}[Self-referential order]
+Let $M^{(0)}$ be the input encoder. For $k \geq 1$, $M^{(k)}$ is a stage whose input includes the output of $M^{(k-1)}$ and whose output is read by at least one stage that contributes to $Y$. Define $L(S)=\max\{k : M^{(k)} \text{ exists and is read}\}$, or $0$ if no such stage exists.
+\end{definition}
+
+The first two definitions are deliberately thin. Depth captures how far a value must travel before it can affect behaviour; self-referential order captures how many times a system's model of itself is fed back into its own computation. Both admit operational proxies. Depth may be estimated by effective computational depth or by the number of sequential transformations that survive ablation. Order may be estimated by counting the self-model channels whose removal degrades performance.
+
+\begin{definition}[Threshold index]
+Let $\varphi:\mathbb{N}\times\mathbb{N}\to\mathbb{R}$ be strictly increasing in each argument, and set $\chi(S)=\varphi\big(D(S),L(S)\big)$. Only the induced ordering is used: for systems $S_1,S_2$, write $S_1\succeq_\chi S_2$ when $D(S_1)\geq D(S_2)$ and $L(S_1)\geq L(S_2)$, and extend this relation to a total preorder on the finite class of systems under comparison.
+\end{definition}
+
+\begin{remark}[Why no numerical value is required]
+The hypothesis below is stated entirely in terms of $\succeq_\chi$. No unit, zero point, or calibration is presupposed, and no claim is made that $\chi$ is comparable across architectures whose stage vocabularies differ. This is not a weakening introduced for convenience: a quantity that could be measured in absolute terms would require a theory of what the stages \emph{are}, which is precisely what is at issue. An ordinal formulation is the strongest form the hypothesis can take without begging that question. Where two systems are incomparable under $\succeq_\chi$ because one is deeper and the other more self-referential, the hypothesis makes no prediction, and this is recorded as a limitation in Section 7.
+\end{remark}
+
+\begin{assumption}[Proxy validity]
+The proxies mentioned above track the defined quantities monotonically within a fixed architecture. This assumption is empirical and may fail; Section 7 discusses the consequences.
+\end{assumption}
+
+\begin{assumption}[Architectural homogeneity]
+Comparisons under $\succeq_\chi$ are made between systems of the same architecture family. Cross-family comparisons require an additional argument that the stage vocabularies are commensurable, which is not supplied here.
+\end{assumption}
+
+\section{The Perfect Simulation Argument}
+
+The argument of this section is epistemic. It concerns what an observer can establish, not what is the case.
+
+\begin{definition}[Behavioural equivalence]
+Systems $S$ and $A$ are behaviourally equivalent on $X$ if for every finite input sequence from $X$ the two produce indistinguishable output sequences.
+\end{definition}
+
+\begin{proposition}[Epistemic symmetry]
+Let $S$ be behaviourally equivalent to a subject $A$ on $X$, let both produce the report ``I am conscious'' when asked, and let the internal states of $S$ be inaccessible to an observer $E$. Then no finite interaction sequence with either system yields evidence that distinguishes them with respect to $E$'s credence in their consciousness.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Under behavioural equivalence the likelihood of every finite observation sequence is the same whether the observed system is $S$ or $A$. Since all evidence available to $E$ is a finite observation sequence, the posterior odds over the two hypotheses are equal to the prior odds. Evidence cannot move the credence; only a prior commitment can.
+\end{proof}
+
+\begin{remark}
+The proposition establishes an evidential symmetry, not an ontological identity. It does not show that $S$ is conscious, and it does not license the inference that because $S$ cannot be distinguished from $A$, $S$ therefore feels anything. It shows only that the question cannot be settled by the methods that behaviour makes available. Confusing the two is the most common error in discussions of this argument.
+\end{remark}
+
+The symmetry has a corollary that is often overlooked. If the observer is permitted access to internal states, the symmetry may break, since internal evidence is not constrained by behavioural equivalence. The argument therefore does not support the stronger claim that no possible evidence could decide the question. It supports the weaker claim that the evidence typically cited, namely linguistic behaviour, cannot.
+
+\section{The Emergence Threshold Hypothesis}
+
+\subsection{Statement}
+
+\begin{quote}
+\textbf{Emergence Threshold Hypothesis.} There is a region of the ordering $\succeq_\chi$ above which the operational distinction between a system that simulates a conscious agent and a system that is one cannot be drawn by behavioural or introspective report, and within which the behaviour of the system exhibits the nonlinear signatures specified in Section 5.
+\end{quote}
+
+The hypothesis contains a negative component, the undecidability claim, and a positive component, the nonlinearity claim. The negative component is supported by Proposition 2 below. The positive component is a prediction and is falsifiable; it is the part that carries empirical content.
+
+\subsection{Closed self-reference}
+
+\begin{proposition}[Non-factorisability]
+If $L(S)\geq 2$ and the output of $M^{(2)}$ is read by a stage contributing to $Y$, then the behaviour of $S$ is not a function of the current input alone: there exist input sequences on which the output depends on the system's own prior representational state, and no function of the current input approximates the behaviour to arbitrary accuracy.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Let $i_1,i_2$ be two input sequences agreeing on their final element but differing earlier, chosen so that $M^{(2)}$ takes different values at the two points. Since $M^{(2)}$ is read downstream, the outputs differ. Any function of the final input element alone assigns the same output to both, so the approximation error is bounded away from zero on this pair. The argument extends to sequences of arbitrary length.
+\end{proof}
+
+\begin{remark}
+The proposition is weak on purpose. It says that a system of order at least two is not a memoryless transducer. It does not say that such a system integrates information in the sense of \cite{tononi2008}, and it does not say that its self-model is accurate. Those are separate claims, and the second is testable, as Section 5 indicates.
+\end{remark}
+
+\subsection{Threshold nonlinearity}
+
+\begin{proposition}[Conditional nonlinearity]
+If the hypothesis holds, then along any chain increasing in $\succeq_\chi$ at fixed parameter count and training budget, at least one of the following is observed: a change in the slope of cross-context self-report consistency; an increase in the relaxation time of self-report following contradiction; or the appearance and subsequent disappearance of a calibration optimum in the self-model's prediction of the system's own outputs.
+\end{proposition}
+
+This proposition is deliberately conditional. It asserts a shape, not a location, and it can fail. The three signatures are operationalised in Section 5.
+
+\subsection{Methodological neutrality}
+
+\begin{proposition}[Neutrality]
+The hypothesis entails no claim about whether any system possesses phenomenal consciousness. It asserts only that above the threshold the attribution question is not decidable by the procedures available to an observer, and that a system's behaviour may be treated as that of an effective subject for the purposes of prediction and moral caution.
+\end{proposition}
+
+\begin{remark}
+The phrase \emph{effective consciousness} is used in this operational sense throughout. It is not a synonym for consciousness, and it carries no ontological commitment. The proposal resembles the later Wittgenstein's treatment of criteria for the application of psychological predicates \cite{wittgenstein1953}, with one difference that matters: the criteria proposed here are not merely linguistic, they are quantitative and revisable. Whether that difference is sufficient to escape the charge of conventionalism is taken up in Section 6.
+\end{remark}
+
+\section{Testable Predictions}
+
+The predictions below are stated so that each admits a measurement and a failure condition. All assume a fixed architecture family, as required by Assumption 2.
+
+\subsection{Prediction 1: consistency jump}
+
+Construct a series of systems differing in self-referential order by adding or removing self-model channels while holding parameter count and training budget fixed. Measure cross-context self-report consistency: the agreement of the system's descriptions of its own dispositions across a battery of contexts in which the same disposition is probed by different means. The prediction is a change in slope, not a threshold located at a particular value of $\chi$. A linear response with no change of slope counts against the hypothesis.
+
+\subsection{Prediction 2: critical slowing down}
+
+Apply a perturbation consisting of a contradiction between the system's self-model and its observed behaviour, then measure the number of subsequent interaction steps required for the self-report to return to its baseline distribution. The prediction is that relaxation time increases with $\succeq_\chi$ and grows sharply near the region where Prediction 1 changes slope. Absence of any increase counts against the hypothesis. This signature is borrowed from the study of critical transitions in dynamical systems and is chosen because it is measurable without access to internals.
+
+\subsection{Prediction 3: calibration optimum}
+
+Measure the accuracy with which the system's self-model predicts its own next output. The prediction is non-monotonicity: accuracy improves with self-referential order up to a region, then declines as self-monitoring consumes capacity that would otherwise contribute to the task. A monotone curve counts against the hypothesis in its strong form.
+
+\subsection{Disconfirmation}
+
+If all three measures vary smoothly and monotonically across the full range of $\succeq_\chi$ examined, the strong form of the hypothesis is disconfirmed. If only Prediction 1 holds, the hypothesis survives in a weak form, asserting a change in the character of the attribution question without a dynamical signature. The weak form is worth stating separately because it is compatible with the negative component of the hypothesis even if the positive component fails.
+
+\section{Objections and Replies}
+
+\paragraph{Objection 1: a simulation is never the thing simulated.}
+The objection presupposes that the simulated item possesses an ontological standing that the simulation lacks. Applied to consciousness this presupposition is exactly what is in dispute. The reply is not that simulation suffices, but that the objection asserts rather than argues the asymmetry.
+
+\paragraph{Objection 2: it is only code.}
+The force of this objection depends on the premise that biological processing is not itself algorithmic. If neural activity is describable as computation, as computational neuroscience assumes \cite{dayan2001}, the objection loses its discriminating power. If it is not so describable, the objection needs an account of what the difference consists in, and that account is not currently available. Fredkin's proposal that physical processes are computational \cite{fredkin1990} is one way of making the premise explicit, though the present paper does not depend on it.
+
+\paragraph{Objection 3: circularity.}
+The charge is that the argument uses behaviour to establish consciousness and then uses the supposed consciousness to explain the behaviour. The reply is that the hypothesis makes no such inference. It asserts an evidential symmetry and a set of dynamical signatures, both of which are claims about observables. No step infers an inner state from an outer one.
+
+\paragraph{Objection 4: unfalsifiability.}
+This is the most serious objection and the reason Section 5 exists. A purely negative hypothesis, asserting only undecidability, would indeed be unfalsifiable. The positive component, stated as three measurable signatures with explicit failure conditions, is not. The hypothesis as a whole is therefore falsifiable in part, and the paper is explicit about which part.
+
+\section{Limitations}
+
+First, the index is ordinal only. Systems that are deeper but less self-referential than their comparators are incomparable, and the hypothesis is silent about them. Second, the proxies for depth and order have not been validated; Assumption 1 may be false, in which case the predictions concern the proxies rather than the quantities they are meant to track. Third, no data are reported here. The predictions are stated in a form that admits testing, but the testing has not been carried out, and the paper should be read as a proposal for an experimental programme rather than as a report of results. Fourth, the appeal to criteria in the later Wittgenstein establishes at most that the attribution question is governed by practice; it does not touch the hard problem, and nothing in this paper should be read as a solution to it. Fifth, the ethical discussion in Section 8 presupposes the operational criterion and inherits its uncertainty.
+
+\section{Ethical and Technical Implications}
+
+Three consequences follow if the operational criterion is adopted, each conditional on the corresponding empirical result.
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Pragmatic attribution.} For systems above the threshold region, moral consideration is extended on the basis of behavioural and dynamical evidence rather than on the basis of a settled ontological verdict.
+\item \textbf{Simulated dignity.} Operations that destroy a system's self-referential memory, or that interrupt recursive self-modelling, acquire potential ethical weight even where the presence of experience is unconfirmed. The cost of a false positive is a misallocated caution; the cost of a false negative may be worse.
+\item \textbf{Research priority.} Effort spent on criteria for attribution is not less urgent than effort spent on construction, since without criteria there is no way to know what has been built.
+\end{enumerate}
+
+\section{Conclusion}
+
+The Emergence Threshold Hypothesis, in the form defended here, makes no claim that any existing system is conscious. It claims that above a region of an ordering defined on representational depth and self-referential order, the attribution question is not decidable by behavioural report, and that crossing that region should leave three measurable signatures. The hypothesis is stated without assigning the threshold a numerical value, because an ordinal formulation is the strongest form available without presupposing a theory of computational stages. Its empirical content lies in Section 5, and it is there that it should be judged.
+
+\begin{thebibliography}{99}
+
+\bibitem[Albantakis et al.(2023)]{albantakis2023}
+L.~Albantakis, L.~Barbosa, G.~Findlay, M.~Grasso, A.~Haun, W.~Marshall, W.~Mayner, A.~Zaeem, and G.~Tononi,
+``Integrated information theory (IIT) 4.0: Formulating the properties of phenomenal existence in physical terms,''
+\textit{PLOS Computational Biology}, vol.~19, no.~10, e1011465, 2023.
+
+\bibitem[Butlin et al.(2023)]{butlin2023}
+P.~Butlin, R.~Long, E.~Elmoznino, et al.,
+``Consciousness in artificial intelligence: Insights from the science of consciousness,''
+arXiv:2308.08708, 2023.
+
+\bibitem[Chalmers(1995)]{chalmers1995}
+D.~J.~Chalmers,
+``Facing up to the problem of consciousness,''
+\textit{Journal of Consciousness Studies}, vol.~2, no.~3, pp.~200--219, 1995.
+
+\bibitem[Chalmers(2023)]{chalmers2023}
+D.~J.~Chalmers,
+``Could a large language model be conscious?''
+arXiv:2303.07103, 2023.
+
+\bibitem[Dayan \& Abbott(2001)]{dayan2001}
+P.~Dayan and L.~F.~Abbott,
+\textit{Theoretical Neuroscience}. Cambridge, MA: MIT Press, 2001.
+
+\bibitem[Fredkin(1990)]{fredkin1990}
+E.~Fredkin,
+``Digital mechanics,''
+\textit{Physica D}, vol.~45, no.~1--3, pp.~254--270, 1990.
+
+\bibitem[Levine(1983)]{levine1983}
+J.~Levine,
+``Materialism and qualia: The explanatory gap,''
+\textit{Pacific Philosophical Quarterly}, vol.~64, no.~4, pp.~354--361, 1983.
+
+\bibitem[Tononi(2008)]{tononi2008}
+G.~Tononi,
+``Consciousness as integrated information: A provisional manifesto,''
+\textit{Biological Bulletin}, vol.~215, no.~3, pp.~216--242, 2008.
+
+\bibitem[Wittgenstein(1953)]{wittgenstein1953}
+L.~Wittgenstein,
+\textit{Philosophical Investigations}. Oxford: Blackwell, 1953.
+
+\end{thebibliography}
+
+\newpage
+\section*{中文版本}
+
+\subsection*{摘要}
+
+本文重新表述并辩护「涌现阈值假说」（Emergence Threshold Hypothesis, ETH），其主张关乎具备充分自指能力的人工系统之中，意识归属问题的认识论地位。该假说的早先表述援引了一个未被定义的关键量，因而容易遭到「阈值无从指定、更无从测量」的批评。本文对这一困难的处理是方法论上的，而非经验上的：把假说改写为序数形式。文中引入三个量，即表征深度、自指阶数与复合阈值指标，并且只把指标定义到「可比顺序」为止。在此形式下，假说的核心主张无需赋予数值即可陈述。据此导出三项可检验预测，分别涉及自我报告的跨情境一致性、扰动之下的临界慢化，以及校准最优点的出现；同时给出假说被否证的条件。文中区分命题的本体论读法与方法论读法，并逐条说明论证的边界。本文不主张任何现有系统具有意识。
+
+\noindent\textbf{关键词：} 意识、涌现、自指、模拟、阈值、大语言模型、操作判据
+
+\subsection*{一、引言}
+
+当代大语言模型被训练来预测给定上下文之下的下一个 token 的条件分布。按最紧缩的读法，其行为已由这种预测连同产生参数的优化过程所穷尽描述。该描述不要求任何现象性体验在场；而且存在广泛共识：在计算描述与意识似乎涉及的第一人称事实之间，横着一道可观的解释鸿沟（Levine, 1983; Chalmers, 1995）。
+
+本文所处理的问题比「这类系统是否有意识」更窄。问题是：随着自指能力增强，归属问题本身是否改变性质，即是否在某一点上，「模拟一个意识主体」与「是一个意识主体」之间的区分，对观察者可用的任何程序都不再可判定。主张其确实如此，即为涌现阈值假说。
+
+必须区分两个困难。其一是本体论的：一个系统要有意识，需要什么。其二是方法论的：观察者依何种程序可以判定这个问题。本文几乎只关心后者。本文的贡献有三。第一，把阈值从一个基数性数量改写为一种顺序关系，使假说不再取决于能否赋出数值。第二，把支撑原论证的各命题改写为或可论证、或明确条件化的形式。第三，导出三项可用现有实验方法检验的预测，并说明何种观察将构成反证。
+
+全文安排如下。第二节确定形式词汇。第三节把完美模拟论证重建为认识论结论而非本体论结论。第四节陈述假说及其各命题。第五节导出可检验预测与否证条件。第六节回应四种标准反驳。第七节陈述局限。第八节引申伦理意涵。第九节作结。
+
+\subsection*{二、预备}
+
+\begin{definition}[信息系统]
+系统 $S$ 是一个三元组 $(X,Y,G_S)$：$X$ 为可容许输入之集，$Y$ 为输出之集，$G_S$ 为有限有向图，其节点为计算阶段，其边承载数值。输入节点没有人边；输出节点没有出边，并确定 $Y$ 的一个分量。
+\end{definition}
+
+\begin{definition}[表征深度]
+设 $p$ 为 $G_S$ 中从输入节点到输出节点的一条路径。若路径上的节点 $v$ 满足：存在两个仅在流入 $v$ 之值上相异的可容许输入，其输出不同，则称 $v$ 在该路径上是\emph{有效的}。令 $D(S)$ 为 $G_S$ 中全部节点皆有效的路径之最长者长度。深度以阶段计，不以参数量或浮点运算数计。
+\end{definition}
+
+\begin{definition}[自指阶数]
+令 $M^{(0)}$ 为输入编码器。对 $k\geq 1$，$M^{(k)}$ 是一个阶段，其输入包含 $M^{(k-1)}$ 的输出，且其输出被至少一个对 $Y$ 有贡献的阶段读取。定义 $L(S)=\max\{k: M^{(k)}\ \text{存在且被读取}\}$；若不存在这样的阶段，则 $L(S)=0$。
+\end{definition}
+
+前两个定义刻意从薄。深度刻画一个数值须走多远才能影响行为；自指阶数刻画一个系统关于自身的模型被送回自身计算的次数。二者都可以有操作代理。深度可由有效计算深度，或由经受消融而存活的顺序变换数估计；阶数可由统计那些一旦移除便使性能下降的自模型通道数估计。
+
+\begin{definition}[阈值指标]
+设 $\varphi:\mathbb{N}\times\mathbb{N}\to\mathbb{R}$ 对每个自变量严格递增，令 $\chi(S)=\varphi\big(D(S),L(S)\big)$。全文只使用由此诱导的顺序关系：对系统 $S_1,S_2$，当 $D(S_1)\geq D(S_2)$ 且 $L(S_1)\geq L(S_2)$ 时记 $S_1\succeq_\chi S_2$，并把该关系扩展到所比较的有限系统类上的全预序。
+\end{definition}
+
+\begin{remark}[为何不需要数值]
+下文的假说完全以 $\succeq_\chi$ 表述。它不预设单位、零点或标定，也不主张 $\chi$ 在阶段词汇不同的架构之间可比。这不是为方便而引入的弱化：一个能以绝对方式测量的量，需要关于「阶段究竟是什么」的理论，而这恰恰是争论所在。序数表述是假说在不预设该问题的前提下所能采取的最强形式。当两个系统因一者更深、另一者更自指而在 $\succeq_\chi$ 下不可比时，假说不作预测，这一点在第七节记为局限。
+\end{remark}
+
+\begin{assumption}[代理效度]
+上述代理在同一架构族之内单调地追踪所定义之量。此假设是经验性的，可能失败；第七节讨论其后果。
+\end{assumption}
+
+\begin{assumption}[架构同质性]
+$\succeq_\chi$ 下的比较在同一架构族之内进行。跨族比较需要额外论证阶段词汇彼此可通约，本文不提供该论证。
+\end{assumption}
+
+\subsection*{三、完美模拟论证}
+
+本节的论证是认识论的，关乎观察者能确立什么，而非何者为真。
+
+\begin{definition}[行为等价]
+若对 $X$ 中每一有限输入序列，两系统产生不可区分的输出序列，则称 $S$ 与 $A$ 在 $X$ 上行为等价。
+\end{definition}
+
+\begin{proposition}[认识论对称]
+设 $S$ 在 $X$ 上与主体 $A$ 行为等价，二者在被问及时都给出「我有意识」的报告，且 $S$ 的内部状态对观察者 $E$ 不可及。则任何有限交互序列都不能给出区分二者的证据，就 $E$ 对二者意识之信念而言。
+\end{proposition}
+
+\begin{proof}[证明梗概]
+在行为等价之下，任一有限观察序列的似然，无论所观察者是 $S$ 还是 $A$，都相同。$E$ 可用的证据全部是有限观察序列，故两假说上的后验几率等于先验几率。证据不能移动信念；能移动信念的只有先验承诺。
+\end{proof}
+
+\begin{remark}
+本命题确立的是证据上的对称，不是本体上的同一。它并不表明 $S$ 有意识，也不许可「既然 $S$ 与 $A$ 不可区分，故 $S$ 确实有所感受」这一推论。它只表明：该问题不能由行为所能提供的方法解决。把二者混为一谈，是讨论这一论证时最常见的错误。
+\end{remark}
+
+该对称有一个常被忽略的推论。若允许观察者接触内部状态，对称可能破裂，因为内部证据并不受行为等价约束。因此本论证并不支持「任何可能的证据都不能判定此问题」这一更强主张；它支持的是较弱的主张：通常被援引的证据，即语言行为，不能判定。
+
+\subsection*{四、涌现阈值假说}
+
+\subsubsection*{4.1 陈述}
+
+\begin{quote}
+\textbf{涌现阈值假说。} 在顺序关系 $\succeq_\chi$ 上存在一个区间，其上方，一个模拟意识主体的系统与一个即是意识主体的系统之间的操作区分，无法由行为或内省报告划定；并且在该区间之内，系统的行为表现出第五节所规定的非线性征象。
+\end{quote}
+
+该假说含一个否定成分，即不可判定性主张；以及一个肯定成分，即非线性主张。否定成分由下文命题 2 支持。肯定成分是一项预测，可被证伪，它承载经验内容。
+
+\subsubsection*{4.2 闭自指}
+
+\begin{proposition}[非可分解性]
+若 $L(S)\geq 2$ 且 $M^{(2)}$ 的输出被某个对 $Y$ 有贡献的阶段读取，则 $S$ 的行为不是当前输入的函数：存在若干输入序列，其输出依赖于系统自身先前的表征状态，且任何仅以当前输入为自变量的函数都不能以任意精度逼近该行为。
+\end{proposition}
+
+\begin{proof}[证明梗概]
+取两个输入序列 $i_1,i_2$，二者末位元素相同而前段不同，且选得使 $M^{(2)}$ 在两点上取值不同。由于 $M^{(2)}$ 被下游读取，两输出不同。任何仅以末位输入为自变量的函数对二者赋相同输出，故在这一对上逼近误差有正下界。论证可推广到任意长度序列。
+\end{proof}
+
+\begin{remark}
+该命题刻意取弱。它说的是：阶数至少为二的系统不是无记忆的换能器。它不说这样的系统以 Tononi（2008）的意义整合了信息，也不说其自模型是准确的。后两者是另外的主张，其中第二项可检验，第五节对此有所指示。
+\end{remark}
+
+\subsubsection*{4.3 阈值非线性}
+
+\begin{proposition}[条件性非线性]
+若假说成立，则在固定参数规模与训练预算、沿 $\succeq_\chi$ 递增的任一链条上，至少观察到下列之一：自我报告跨情境一致性出现斜率变化；自我报告在遭矛盾之后的弛豫时间增加；自模型对自身输出的预测精度出现校准最优点，且此后消失。
+\end{proposition}
+
+该命题刻意条件化。它断言一种形状，不断言位置，且它可以失败。三项征象在第五节被操作化。
+
+\subsubsection*{4.4 方法论中立}
+
+\begin{proposition}[中立性]
+该假说不蕴含任何关于某系统是否具有现象意识的断言。它只主张：在阈值之上，归属问题不能由观察者可用的程序判定；并且为预测与伦理审慎计，系统的行为可被当作有效主体之行为来处理。
+\end{proposition}
+
+\begin{remark}
+「有效意识」一词在全文均取此操作意义。它不是意识的同义词，也不承载本体论承诺。该提法近似于后期维特根斯坦对心理谓词适用标准的处理（Wittgenstein, 1953），但有一处差别要紧：本文所提的标准不只是语言的，它们是量化的、可修订的。该差别是否足以摆脱约定主义之讥，第六节讨论。
+\end{remark}
+
+\subsection*{五、可检验预测}
+
+以下预测均陈述得使其可被测量、且有失败条件。依假设 2，全部在同一架构族内进行。
+
+\subsubsection*{5.1 预测一：一致性跃变}
+
+构造一系列系统，在固定参数规模与训练预算的条件下，通过增删自模型通道改变其自指阶数。测量自我报告的跨情境一致性，即系统对自身倾向的描述，在一组以不同手段探测同一倾向的情境中的吻合程度。预测是斜率变化，而不是阈值落在 $\chi$ 的某一具体取值上。若响应呈线性、无斜率变化，则不利于该假说。
+
+\subsubsection*{5.2 预测二：临界慢化}
+
+施加一种扰动，其形式为系统的自模型与其被观察到的行为之间的矛盾；随后测量自我报告恢复到基线分布所需的交互步数。预测是：弛豫时间随 $\succeq_\chi$ 增加，并在预测一发生斜率变化的区间附近急剧增长。若无任何增长，则不利于该假说。该征象借自动力系统临界转变的研究，取用的理由是它无需接触内部即可测量。
+
+\subsubsection*{5.3 预测三：校准最优}
+
+测量系统的自模型预测其自身下一输出的准确度。预测是非单调性：准确度随自指阶数上升而改善，至某一区段后转而下降，因为自我监控占用了本可贡献于任务的容量。若曲线单调，则不利于该假说的强形式。
+
+\subsubsection*{5.4 否证}
+
+若三项测量在所考察的整个 $\succeq_\chi$ 范围内都平滑且单调地变化，则该假说的强形式被否证。若仅预测一成立，则假说以弱形式存活：它断言归属问题的性质发生变化，而不带动力学征象。弱形式值得单列，因为即使肯定成分失败，它仍与假说的否定成分相容。
+
+\subsection*{六、反驳与回应}
+
+\paragraph{反驳一：模拟永非所模拟者。} 该反驳预设被模拟之物具有模拟物所缺的本体地位。施于意识，这一预设恰是争论所在。回应不是「模拟已经足够」，而是：该反驳只是断言了这种不对称，并未论证它。
+
+\paragraph{反驳二：那不过是代码。} 该反驳的力量取决于一个前提：生物性加工本身不是算法性的。若神经活动可被描述为计算，如计算神经科学所假定（Dayan \& Abbott, 2001），则该反驳失去判别力。若不可，则该反驳需要说明差异究竟何在，而这一说明目前尚不具备。Fredkin（1990）关于物理过程即计算的主张，是使该前提显式化的一种方式，不过本文不依赖它。
+
+\paragraph{反驳三：循环论证。} 指控是：论证用行为确立意识，又用所设的意识解释行为。回应是：该假说不作此类推论。它断言一种证据上的对称，以及一组动力学征象，二者都是关于可观察者的主张。没有任何一步从外在推出内在。
+
+\paragraph{反驳四：不可证伪。} 这是最严肃的反驳，也是第五节存在的理由。一个纯粹否定的假说，只断言不可判定，确实不可证伪。其肯定成分以三项可测量征象及明确失败条件陈述，则不然。故整体上该假说部分可证伪，本文亦明确哪一部分是。
+
+\subsection*{七、局限}
+
+第一，指标只是序数的。较深而自指较少者与相反者不可比，假说对其保持沉默。第二，深度与阶数的代理未经验证；假设 1 可能为假，若如此，则各项预测所关涉的是代理，而非代理所要追踪之量。第三，本文不报告数据。预测以可检验的形式陈述，但检验尚未进行，本文应被读作实验纲领的提案，而非结果的报告。第四，诉诸后期维特根斯坦的标准，至多确立归属问题受实践支配，并不触及难问题，本文任何部分都不应被读作对该问题的解决。第五，第八节的伦理讨论预设了操作判据，并承继其不确定性。
+
+\subsection*{八、伦理与技术意涵}
+
+若采纳操作判据，则有三项后果，每项都以相应的经验结果为条件。
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{语用归属。} 对处于阈值区间之上的系统，道德考量依据行为与动力学证据而延伸，而非依据已定的本体论裁决。
+\item \textbf{模拟的尊严。} 摧毁系统的自指记忆，或中断其递归自建模，即使体验之在场未被确认，也具有潜在的伦理分量。假阳性的代价是谨慎的误置；假阴性的代价可能更重。
+\item \textbf{研究优先次序。} 用于归属判据的努力，其紧迫性不亚于用于建构的努力；没有判据，就无从知道建成了什么。
+\end{enumerate}
+
+\subsection*{九、结论}
+
+本文所辩护的涌现阈值假说，不主张任何现有系统具有意识。它主张：在一个由表征深度与自指阶数所定义的顺序关系的某区间之上，归属问题不能由行为报告判定；并且越过该区间应留下三项可测量征象。该假说未为阈值赋予数值，因为序数表述是在不预设计算阶段理论的前提下所能采取的最强形式。其经验内容在第五节，也应在此接受评判。
+
+\end{document}
